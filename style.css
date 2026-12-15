@@ -3693,3 +3693,68 @@ body.fullscreen-mode
   .package-mobile-pricing-strip > span { min-height:0; }
   .package-pricing-lines b { line-height:1.4; }
 }
+
+/* Mobile inline pinch-to-zoom and custom pan controls. Desktop remains unchanged. */
+.mobile-viewer-mode .mobile-page-frame { touch-action:none; overscroll-behavior:contain; isolation:isolate; }
+.mobile-viewer-mode .mobile-page-host { transform-origin:center center; }
+.mobile-viewer-mode .mobile-inline-zoomed .mobile-page-host { will-change:transform; }
+.mobile-viewer-mode .mobile-inline-pan-x,
+.mobile-viewer-mode .mobile-inline-pan-y {
+  position:absolute; z-index:50; margin:0; accent-color:#d7b66f;
+  touch-action:none; opacity:.94; cursor:pointer; background:rgba(18,15,10,.76);
+  border-radius:12px; box-shadow:0 0 0 1px rgba(215,182,111,.45);
+}
+.mobile-viewer-mode .mobile-inline-pan-x { left:12px; right:34px; bottom:6px; width:calc(100% - 46px); height:22px; }
+.mobile-viewer-mode .mobile-inline-pan-y { top:44px; right:6px; bottom:34px; height:calc(100% - 78px); width:22px; writing-mode:vertical-lr; direction:ltr; }
+.mobile-viewer-mode .mobile-inline-reset { position:absolute; top:6px; right:6px; z-index:51; padding:8px 12px; background:rgba(12,12,12,.88); color:#e4c98e; border:1px solid #b7975a; border-radius:8px; font:600 12px/1.2 system-ui,sans-serif; touch-action:manipulation; }
+.mobile-viewer-mode .mobile-inline-pan-x[hidden],
+.mobile-viewer-mode .mobile-inline-pan-y[hidden],
+.mobile-viewer-mode .mobile-inline-reset[hidden] { display:none !important; }
+.mobile-viewer-mode .image-zoom-scroll.is-zoomed { scrollbar-width:thin; scrollbar-color:#d7b66f #17130d; }
+.mobile-viewer-mode .image-zoom-scroll.is-zoomed::-webkit-scrollbar { display:block; width:7px; height:7px; }
+.mobile-viewer-mode .image-zoom-scroll.is-zoomed::-webkit-scrollbar-thumb { background:#d7b66f; border-radius:5px; }
+
+/* Temporary mobile preview while the full-resolution page loads. */
+.mobile-viewer-mode .mobile-loading-preview { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#080808; z-index:25; pointer-events:none; user-select:none; }
+
+/* Mobile only: pinch and double-tap replace the bottom zoom button.
+   Keep the desktop zoom control and its existing enlarged viewer. */
+.mobile-viewer-mode #zoomButton { display:none !important; }
+@media (max-width:700px) {
+  .mobile-viewer-mode .control-bar {
+    grid-template-columns:39px minmax(44px,1fr) minmax(76px,1.5fr) minmax(44px,1fr) 39px;
+  }
+  .mobile-viewer-mode .control-bar .page-status { font-size:10px; }
+}
+@media (max-width:380px) {
+  .mobile-viewer-mode .control-bar {
+    grid-template-columns:37px minmax(38px,1fr) minmax(66px,1.5fr) minmax(38px,1fr) 37px;
+  }
+}
+
+/* Downloadable offline PDF — only fetched when requested. */
+.option-grid .offline-pdf-download { grid-column:1 / -1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:56px; box-sizing:border-box; padding:12px 10px; text-align:center; text-decoration:none; color:var(--gold-light,#dec38c); background:rgba(215,182,111,.08); border:1px solid rgba(215,182,111,.46); border-radius:12px; font-weight:700; font-size:13px; }
+.option-grid .offline-pdf-download small { color:inherit; opacity:.8; font-size:11px; font-weight:400; line-height:1.4; }
+.option-grid .offline-pdf-download:hover,.option-grid .offline-pdf-download:focus-visible { background:rgba(215,182,111,.16); outline:2px solid var(--gold-light,#dec38c); outline-offset:2px; }
+
+/* Mobile shortcut: download PDF in the old zoom control's position. */
+#mobilePdfDownload { display:none; }
+.mobile-viewer-mode #mobilePdfDownload {
+  display:flex; align-items:center; justify-content:center; flex-direction:column; gap:1px;
+  box-sizing:border-box; min-width:0; min-height:40px; padding:2px 3px;
+  color:var(--gold-light,#dec38c); text-decoration:none; font-size:10px; line-height:1.1;
+  font-weight:700; border:1px solid rgba(215,182,111,.32); border-radius:12px;
+  background:rgba(215,182,111,.06); -webkit-tap-highlight-color:transparent;
+}
+.mobile-viewer-mode #mobilePdfDownload:focus-visible { outline:2px solid var(--gold-light,#dec38c); outline-offset:1px; }
+@media (max-width:700px) {
+  .mobile-viewer-mode .control-bar {
+    grid-template-columns:39px minmax(38px,1fr) minmax(62px,1.25fr) minmax(39px,1fr) minmax(38px,1fr) 39px;
+  }
+}
+@media (max-width:380px) {
+  .mobile-viewer-mode .control-bar {
+    grid-template-columns:37px minmax(33px,1fr) minmax(55px,1.25fr) minmax(36px,1fr) minmax(33px,1fr) 37px;
+  }
+  .mobile-viewer-mode #mobilePdfDownload { font-size:9px; padding:2px 1px; }
+}
