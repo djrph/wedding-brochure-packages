@@ -56,10 +56,9 @@
       <h1>Keswick Discos Wedding Brochure</h1>
     </div>
 
-    <button class="header-enquire" id="quoteButton" type="button" hidden>Your prices</button>
     <a
       class="header-enquire"
-      href="https://www.keswickdiscos.co.uk/enquiries"
+      href="https://www.keswickdiscos.co.uk/contact"
       target="_blank"
       rel="noopener"
     >
@@ -104,7 +103,7 @@
       <p>
         If the problem continues, you can visit the
         <a
-          href="https://www.keswickdiscos.co.uk/enquiries"
+          href="https://www.keswickdiscos.co.uk/contact"
           target="_blank"
           rel="noopener"
         >
@@ -177,7 +176,7 @@
         Zoom to look closer
       </button>
 
-      <a id="mobilePdfDownload" href="pdf-pages/mobile-brochure-fixed.pdf" download="pdf-pages/mobile-brochure-fixed.pdf" type="application/pdf" aria-label="Download wedding brochure as PDF" title="Download wedding brochure (PDF)">
+      <a id="mobilePdfDownload" href="Keswick-Discos-Wedding-Brochure-Priced.pdf" download="Keswick-Discos-Wedding-Brochure-Priced.pdf" type="application/pdf" aria-label="Download wedding brochure as PDF" title="Download wedding brochure (PDF)">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
         <span>PDF</span>
       </a>
@@ -229,7 +228,7 @@
         <button id="shareButton" type="button">Share this page</button>
         <button id="soundButton" type="button">Sound: off</button>
         <button id="resetReadingButton" type="button">Forget saved page</button>
-        <a class="offline-pdf-download" href="pdf-pages/mobile-brochure-fixed.pdf" download="pdf-pages/mobile-brochure-fixed.pdf" type="application/pdf">Download wedding brochure (PDF)<small>Save to your device and read offline</small></a>
+        <a class="offline-pdf-download" href="Keswick-Discos-Wedding-Brochure-Priced.pdf" download="Keswick-Discos-Wedding-Brochure-Priced.pdf" type="application/pdf">Download wedding brochure (PDF)<small>Save to your device and read offline · 8.3 MB</small></a>
       </div>
     </section>
 
@@ -288,7 +287,7 @@
 
       <div class="contact-actions">
         <a
-          href="https://www.keswickdiscos.co.uk/enquiries"
+          href="https://www.keswickdiscos.co.uk/contact"
           target="_blank"
           rel="noopener"
         >
@@ -698,7 +697,7 @@
               <a
                 id="packageEnquireButton"
                 class="package-action-primary"
-                href="https://www.keswickdiscos.co.uk/enquiries"
+                href="https://www.keswickdiscos.co.uk/contact"
                 target="_blank"
                 rel="noopener"
               >
@@ -791,7 +790,7 @@
       <strong>JavaScript is required to view the interactive brochure.</strong>
       <p>
         You can still visit the
-        <a href="https://www.keswickdiscos.co.uk/enquiries">
+        <a href="https://www.keswickdiscos.co.uk/contact">
           Keswick Discos wedding entertainment page
         </a>.
       </p>
@@ -803,138 +802,5 @@
       www.keswickdiscos.co.uk
     </a>
   </footer>
-<style>
-#quoteButton{margin-left:auto;background:#efd092;color:#17120a;border:0;cursor:pointer;font:bold 14px system-ui}
-#quoteButton[hidden],.unpriced :is(.package-choice-price,.package-summary-total,#packageSavingRow,#packagePaymentBreakdown,#packageMobileLiveTotal,#packageSummaryItems strong,#packageSummaryPoa),[aria-labelledby="weddingDayHeading"]{display:none!important}
-#quoteInfo{color:#eed39c;font:600 15px/1.55 system-ui;overflow-wrap:anywhere;padding:8px 0}
-#quoteInfo small{display:block;color:#e8e2d6;font-weight:400}
-#pdfNotice{position:fixed;z-index:12000;bottom:90px;left:50%;transform:translateX(-50%);background:#171421;color:white;border:1px solid #dec38c;border-radius:12px;padding:14px;max-width:95%;width:max-content;font:14px system-ui}
-@media(max-width:700px){#quoteButton{font-size:12px;padding:0 12px}}
-</style>
-<div id="pdfNotice" role="status" hidden></div>
-<script>
-(()=>{
- const get=id=>document.getElementById(id);
- const hash=location.hash, short=new URLSearchParams(location.search).get('venue')==='hiddenriverbarn';
- const data=new URLSearchParams(hash.startsWith('#q=')?hash.slice(3):short?'v=Hidden+River+Barn&d=2028-02-17&p=440-710-810':'');
- const venue=data.get('v')?.trim(), names=data.get('n')?.trim()||'', date=data.get('d'), prices=(data.get('p')||'').split('-').map(Number);
- const valid=venue && venue.length<=64 && names.length<=46 && !/[\x00-\x1f\u202a-\u202e\u2066-\u2069]/.test(venue+names) &&
- /^20\d\d-\d\d-\d\d$/.test(date) && Number.isFinite(Date.parse(date)) && new Date(date).toISOString().startsWith(date) &&
- prices.length===3 && prices.every(x=>Number.isInteger(x)&&x>=50&&x<=10998);
- const pretty=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
- const wedding=valid?pretty(date):'', due=valid?pretty(Date.parse(date)-6*86400000):'';
- const title=[names,venue,wedding].filter(Boolean).join(' · ');
- const note=document.querySelector('.package-summary-note');
- const info=document.createElement('div');info.id='quoteInfo';
- document.querySelector('.package-builder-choices').prepend(info);
- document.querySelectorAll('.package-builder-step').forEach((el,i)=>el.textContent=i);
- // Do not carry a previous couple's extras into a different quote.
- try {
-  const key = valid ? [date,venue,names,...prices].join('|') : 'public';
-  const marker = Array.from(key).reduce((h,c)=>Math.imul(h ^ c.charCodeAt(0),16777619),2166136261).toString();
-  if(sessionStorage.getItem('kdQuote')!==marker) sessionStorage.removeItem('keswickDiscosWeddingPackage');
-  sessionStorage.setItem('kdQuote',marker);
- } catch {}
- const button=get('quoteButton');
- if(valid){
-  document.title='Your wedding packages | Keswick Discos';
-  button.hidden=false;
-  info.textContent=title;
-  const terms=document.createElement('small');
-  terms.textContent='Travel, setup and pack down included. £50 deposit with flexible instalments. Balance due by '+due+'.';
-  info.append(terms);
-  note.textContent='Travel included. Optional extras are additional. Ryan will confirm availability and final prices in writing before booking. Booking terms apply.';
-  document.querySelectorAll('[name=mainPackage]').forEach((input,i)=>{
-   input.dataset.price=input.dataset.priceMidweek=input.dataset.priceThursdaySunday=prices[i];
-   input.closest('label').querySelector('.package-choice-price').textContent='£'+prices[i];
-  });
-  get('packageBuilderTitle').textContent=names?'For '+names:'Your wedding packages';
-  get('packageBuilderTitle').style.overflowWrap='anywhere';
-  get('packageBuilderIntro').textContent='Choose a package to see your total with any extras.';
-  button.onclick=()=>openPackageBuilder();
- }else{
-  document.body.classList.add('unpriced');
-  info.textContent='Choose your favourites and contact Ryan for a personalised quote.';
-  note.textContent='Copy your choices and include them with your venue and date when you enquire.';
-  get('packageBuilderIntro').textContent='Choose your package and any extras you love.';
-  document.querySelectorAll('#foamSticksSelect option').forEach(o=>o.textContent=o.textContent.split(' — ')[0]);
-  if(hash.startsWith('#q=')) {get('pdfNotice').hidden=false;get('pdfNotice').textContent='This quote link is incomplete. Please ask Ryan for a new link.'}
- }
- // The existing viewer loads with defer. Preserve its choice, zoom and page controls.
- document.addEventListener('DOMContentLoaded',()=>{
-  const original=window.buildPackageCopyText;
-  window.buildPackageCopyText=()=>{
-   if(!valid)return ['Keswick Discos — Wedding enquiry',...getSelectedPackageItems().items.map(i=>'• '+i.label),'Please confirm prices and availability.'].join('\n');
-   return original().replace(/^Wedding day range:.*$/m,()=>title).replace(/^Travel is included.*$/m,'Travel included. Balance due by '+due+'.');
-  };
-  get('packageSummaryDay').style.display='none';
-  const header=()=>{if(!valid)return;
-   const page=Number(new URL(location.href).searchParams.get('page'));
-   const label=page===8?'Evening £'+prices[0]:page===9?'All Day £'+prices[1]:page===10?'Ceremony £'+prices[2]:'Your prices';
-   button.textContent=label+' ›';
-  };
-  new MutationObserver(()=>requestAnimationFrame(header)).observe(get('pageStatus'),{childList:true,subtree:true,characterData:true});header();
- });
- window.addEventListener('hashchange',()=>{if(hash!==location.hash)location.reload()});
- // Assemble an offline PDF from the same 26 pages without sending the quote to a server.
- async function makePDF(progress){
-  const parts=[],offsets=[0],kids=[];let size=0;
-  function put(x){parts.push(x);size+=typeof x==='string'?x.length:x.size}
-  function obj(id,content){offsets[id]=size;put(id+' 0 obj\n'+content+'\nendobj\n')}
-  put('%PDF-1.4\n');
-  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
-  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:false});
-  for(let n=1;n<=26;n++){
-   progress(n);
-   const image=new Image();
-   image.src=imagePath(n);
-   try{await image.decode()}catch{image.src='mobile-pages/page'+n+'.webp';await image.decode()}
-   const quote=valid&&n>=8&&n<=10;
-   const w=1220,h=1727,extra=quote?240:0;
-   canvas.width=w;canvas.height=h+extra;ctx.drawImage(image,0,0,w,h);
-   if(quote){
-    ctx.fillStyle='#181427';ctx.fillRect(0,h,w,extra);
-    ctx.fillStyle='#efd092';ctx.fillRect(0,h,w,5);
-    ctx.font='bold 68px Arial';ctx.fillText('£'+prices[n-8],35,h+136,245);
-    ctx.font='bold 34px Arial';ctx.fillText(venue,310,h+52,875);
-    ctx.fillStyle='white';ctx.font='30px Arial';
-    ctx.fillText([names,wedding].filter(Boolean).join(' · '),310,h+94,875);
-    ctx.fillText('Travel, setup and pack down included',310,h+136);
-    ctx.fillText('£50 deposit · £'+(prices[n-8]-50)+' balance due by '+due,310,h+178,875);
-    ctx.font='24px Arial';ctx.fillText('Subject to written confirmation by Keswick Discos',310,h+215);
-   }
-   const jpeg=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.85));
-   const id=3+(n-1)*3, height=canvas.height;
-   kids.push(id+' 0 R');
-   obj(id,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 '+(595*height/w).toFixed(3)+'] /Resources << /XObject << /PageArt '+(id+1)+' 0 R >> >> /Contents '+(id+2)+' 0 R >>');
-   offsets[id+1]=size;
-   put((id+1)+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.size+' >>\nstream\n');
-   put(jpeg);put('\nendstream\nendobj\n');
-   const ops='q 595 0 0 '+(595*height/w).toFixed(3)+' 0 0 cm /PageArt Do Q';
-   obj(id+2,'<< /Length '+ops.length+' >>\nstream\n'+ops+'\nendstream');
-  }
-  obj(2,'<< /Type /Pages /Count 26 /Kids ['+kids.join(' ')+'] >>');
-  const start=size;
-  put('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
-  offsets.slice(1).forEach(offset=>put(String(offset).padStart(10,'0')+' 00000 n \n'));
-  put('trailer\n<< /Root 1 0 R /Size '+offsets.length+' >>\nstartxref\n'+start+'\n%%EOF\n');
-  return new Blob(parts,{type:'application/pdf'});
- }
- let busy=false,cached;
- async function download(e){
-  e.preventDefault();if(busy)return;
-  busy=true;const box=get('pdfNotice');box.hidden=false;
-  try{
-   if(!cached)cached=URL.createObjectURL(await makePDF(n=>box.textContent='Preparing your brochure · '+n+' of 26'));
-   const link=document.createElement('a');link.href=cached;link.download='Keswick-Discos-'+(valid?date:'Wedding-Packages')+'.pdf';
-   link.textContent='Save PDF';link.style.color='#efd092';box.replaceChildren(link);
-   const close=document.createElement('button');close.textContent='Close';close.style.marginLeft='20px';close.onclick=()=>box.hidden=true;box.append(close);link.click();
-  }catch(error){console.error(error);box.textContent='Unable to prepare the PDF. Check your connection and tap PDF again.'}
-  finally{busy=false}
- }
- document.querySelectorAll('#mobilePdfDownload,.offline-pdf-download').forEach(a=>a.addEventListener('click',download));
-})();
-</script>
-
 </body>
 </html>
